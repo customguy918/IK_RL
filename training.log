@@ -488819,3 +488819,338 @@ INFO:root:Using device: cuda
 2024-09-22 15:28:08,961 - INFO - Episode 97 - Avg Reward: -2.6251, Success: False
 2024-09-22 15:28:09,758 - INFO - Episode 98 - Avg Reward: -4.6453, Success: False
 2024-09-22 15:28:10,465 - INFO - Episode 99 - Avg Reward: 3.8791, Success: False
+2024-10-11 20:14:49,615 - WARNING - Advantages not normalized due to small std
+2024-10-11 21:57:51,328 - WARNING - Advantages not normalized due to small std
+2024-10-11 22:18:59,928 - WARNING - Advantages not normalized due to small std
+2024-10-11 22:20:05,694 - WARNING - Advantages not normalized due to small std
+2024-10-11 22:21:44,328 - WARNING - Advantages not normalized due to small std
+2024-10-11 22:22:39,694 - WARNING - Advantages not normalized due to small std
+2024-10-11 22:22:42,660 - WARNING - Advantages not normalized due to small std
+2024-10-11 22:22:45,547 - WARNING - Advantages not normalized due to small std
+2024-10-11 23:32:32,056:INFO:Initializing environment with robot: kuka_iiwa
+2024-10-11 23:32:32,056:ERROR:An error occurred: cannot unpack non-iterable int object
+2024-10-11 23:32:32,056:INFO:Environment closed.
+2024-10-11 23:34:54,764:INFO:Initializing environment with robot: kuka_iiwa
+2024-10-11 23:34:55,252:INFO:Starting MAPPOAgent initialization
+2024-10-11 23:34:55,790:INFO:Training metrics logger initialized. Log file: training_23_34_55_11_10_2024.log
+2024-10-11 23:34:55,790:INFO:Starting training for 100 episodes with a maximum of 50 steps per episode...
+2024-10-11 23:34:55,790:INFO:Starting training for 100 episodes
+2024-10-11 23:34:55,850:INFO:Episode 0 - Initializing episode variables
+2024-10-11 23:34:55,928:INFO:Step 1, Joint 0 - Reward: -0.000000, Joint Error: 0.153898
+2024-10-11 23:34:55,928:INFO:Step 1, Joint 1 - Reward: -0.000000, Joint Error: 0.167936
+2024-10-11 23:34:55,928:INFO:Step 1, Joint 2 - Reward: -0.000000, Joint Error: 0.357999
+2024-10-11 23:34:55,928:INFO:Step 1, Joint 3 - Reward: -0.000000, Joint Error: 0.059547
+2024-10-11 23:34:55,928:INFO:Step 1, Joint 4 - Reward: 0.000000, Joint Error: 0.201734
+2024-10-11 23:34:55,928:INFO:Step 1, Joint 5 - Reward: 0.000000, Joint Error: 0.247501
+2024-10-11 23:34:55,928:INFO:Step 1, Joint 6 - Reward: -0.000000, Joint Error: 0.292712
+2024-10-11 23:34:55,928:INFO:Joint 0 - Joint Error: 0.153898 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,928:INFO:Joint 1 - Joint Error: 0.167936 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,928:INFO:Joint 2 - Joint Error: 0.357999 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,928:INFO:Joint 3 - Joint Error: 0.059547 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,929:INFO:Joint 4 - Joint Error: 0.201734 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,929:INFO:Joint 5 - Joint Error: 0.247501 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,929:INFO:Joint 6 - Joint Error: 0.292712 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,929:INFO:Mean Joint Error: 0.211618 (Threshold: 0.1), Success: False
+2024-10-11 23:34:55,934:INFO:Step 2, Joint 0 - Reward: 0.288414, Joint Error: 0.103886
+2024-10-11 23:34:55,934:INFO:Step 2, Joint 1 - Reward: 0.197945, Joint Error: 0.158506
+2024-10-11 23:34:55,934:INFO:Step 2, Joint 2 - Reward: 0.304930, Joint Error: 0.332914
+2024-10-11 23:34:55,934:INFO:Step 2, Joint 3 - Reward: 0.123059, Joint Error: 0.096508
+2024-10-11 23:34:55,934:INFO:Step 2, Joint 4 - Reward: -0.083861, Joint Error: 0.165988
+2024-10-11 23:34:55,934:INFO:Step 2, Joint 5 - Reward: -0.244194, Joint Error: 0.273401
+2024-10-11 23:34:55,934:INFO:Step 2, Joint 6 - Reward: 0.085645, Joint Error: 0.258182
+2024-10-11 23:34:55,934:INFO:Joint 0 - Joint Error: 0.103886 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,934:INFO:Joint 1 - Joint Error: 0.158506 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,934:INFO:Joint 2 - Joint Error: 0.332914 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,934:INFO:Joint 3 - Joint Error: 0.096508 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,934:INFO:Joint 4 - Joint Error: 0.165988 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,934:INFO:Joint 5 - Joint Error: 0.273401 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,934:INFO:Joint 6 - Joint Error: 0.258182 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,934:INFO:Mean Joint Error: 0.198483 (Threshold: 0.1), Success: False
+2024-10-11 23:34:55,939:INFO:Step 3, Joint 0 - Reward: 0.523358, Joint Error: 0.094555
+2024-10-11 23:34:55,939:INFO:Step 3, Joint 1 - Reward: 0.414300, Joint Error: 0.142660
+2024-10-11 23:34:55,939:INFO:Step 3, Joint 2 - Reward: 0.540388, Joint Error: 0.299606
+2024-10-11 23:34:55,939:INFO:Step 3, Joint 3 - Reward: 0.169665, Joint Error: 0.078790
+2024-10-11 23:34:55,939:INFO:Step 3, Joint 4 - Reward: -0.179733, Joint Error: 0.131459
+2024-10-11 23:34:55,940:INFO:Step 3, Joint 5 - Reward: -0.404424, Joint Error: 0.246061
+2024-10-11 23:34:55,940:INFO:Step 3, Joint 6 - Reward: 0.191494, Joint Error: 0.164827
+2024-10-11 23:34:55,940:INFO:Joint 0 - Joint Error: 0.094555 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,940:INFO:Joint 1 - Joint Error: 0.142660 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,940:INFO:Joint 2 - Joint Error: 0.299606 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,940:INFO:Joint 3 - Joint Error: 0.078790 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,940:INFO:Joint 4 - Joint Error: 0.131459 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,940:INFO:Joint 5 - Joint Error: 0.246061 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,940:INFO:Joint 6 - Joint Error: 0.164827 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,940:INFO:Mean Joint Error: 0.165423 (Threshold: 0.1), Success: False
+2024-10-11 23:34:55,945:INFO:Step 4, Joint 0 - Reward: 0.671867, Joint Error: 0.140159
+2024-10-11 23:34:55,945:INFO:Step 4, Joint 1 - Reward: 0.556182, Joint Error: 0.128404
+2024-10-11 23:34:55,945:INFO:Step 4, Joint 2 - Reward: 0.673970, Joint Error: 0.265478
+2024-10-11 23:34:55,945:INFO:Step 4, Joint 3 - Reward: 0.088188, Joint Error: 0.076444
+2024-10-11 23:34:55,945:INFO:Step 4, Joint 4 - Reward: -0.221623, Joint Error: 0.005760
+2024-10-11 23:34:55,945:INFO:Step 4, Joint 5 - Reward: -0.475214, Joint Error: 0.159615
+2024-10-11 23:34:55,945:INFO:Step 4, Joint 6 - Reward: 0.287225, Joint Error: 0.178007
+2024-10-11 23:34:55,945:INFO:Joint 0 - Joint Error: 0.140159 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,945:INFO:Joint 1 - Joint Error: 0.128404 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,945:INFO:Joint 2 - Joint Error: 0.265478 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,945:INFO:Joint 3 - Joint Error: 0.076444 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,945:INFO:Joint 4 - Joint Error: 0.005760 (Threshold: 0.01), Success: True
+2024-10-11 23:34:55,945:INFO:Joint 5 - Joint Error: 0.159615 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,946:INFO:Joint 6 - Joint Error: 0.178007 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,946:INFO:Mean Joint Error: 0.136267 (Threshold: 0.1), Success: False
+2024-10-11 23:34:55,951:INFO:Step 5, Joint 0 - Reward: 0.879612, Joint Error: 0.070023
+2024-10-11 23:34:55,951:INFO:Step 5, Joint 1 - Reward: 0.759835, Joint Error: 0.114382
+2024-10-11 23:34:55,951:INFO:Step 5, Joint 2 - Reward: 0.876713, Joint Error: 0.245113
+2024-10-11 23:34:55,951:INFO:Step 5, Joint 3 - Reward: -0.076082, Joint Error: 0.028423
+2024-10-11 23:34:55,951:INFO:Step 5, Joint 4 - Reward: -0.248539, Joint Error: 0.184677
+2024-10-11 23:34:55,951:INFO:Step 5, Joint 5 - Reward: -0.377622, Joint Error: 0.205491
+2024-10-11 23:34:55,951:INFO:Step 5, Joint 6 - Reward: 0.457936, Joint Error: 0.156774
+2024-10-11 23:34:55,951:INFO:Joint 0 - Joint Error: 0.070023 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,951:INFO:Joint 1 - Joint Error: 0.114382 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,951:INFO:Joint 2 - Joint Error: 0.245113 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,951:INFO:Joint 3 - Joint Error: 0.028423 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,951:INFO:Joint 4 - Joint Error: 0.184677 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,951:INFO:Joint 5 - Joint Error: 0.205491 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,951:INFO:Joint 6 - Joint Error: 0.156774 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,951:INFO:Mean Joint Error: 0.143555 (Threshold: 0.1), Success: False
+2024-10-11 23:34:55,956:INFO:Step 6, Joint 0 - Reward: 0.905720, Joint Error: 0.065639
+2024-10-11 23:34:55,956:INFO:Step 6, Joint 1 - Reward: 0.795551, Joint Error: 0.020763
+2024-10-11 23:34:55,956:INFO:Step 6, Joint 2 - Reward: 0.902845, Joint Error: 0.213331
+2024-10-11 23:34:55,956:INFO:Step 6, Joint 3 - Reward: -0.244885, Joint Error: 0.057960
+2024-10-11 23:34:55,956:INFO:Step 6, Joint 4 - Reward: -0.110520, Joint Error: 0.040630
+2024-10-11 23:34:55,956:INFO:Step 6, Joint 5 - Reward: -0.257146, Joint Error: 0.063473
+2024-10-11 23:34:55,956:INFO:Step 6, Joint 6 - Reward: 0.589804, Joint Error: 0.145383
+2024-10-11 23:34:55,956:INFO:Joint 0 - Joint Error: 0.065639 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,956:INFO:Joint 1 - Joint Error: 0.020763 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,956:INFO:Joint 2 - Joint Error: 0.213331 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,956:INFO:Joint 3 - Joint Error: 0.057960 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,956:INFO:Joint 4 - Joint Error: 0.040630 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,956:INFO:Joint 5 - Joint Error: 0.063473 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,957:INFO:Joint 6 - Joint Error: 0.145383 (Threshold: 0.01), Success: False
+2024-10-11 23:34:55,957:INFO:Mean Joint Error: 0.086740 (Threshold: 0.1), Success: True
+2024-10-11 23:34:59,311:INFO:Episode 0, Joint 0 - Mean Joint Error: 0.104693
+2024-10-11 23:34:59,316:INFO:New best agent for joint 0 saved with Mean Joint Error: 0.104693
+2024-10-11 23:34:59,316:INFO:Episode 0, Joint 1 - Mean Joint Error: 0.122108
+2024-10-11 23:34:59,322:INFO:New best agent for joint 1 saved with Mean Joint Error: 0.122108
+2024-10-11 23:34:59,323:INFO:Episode 0, Joint 2 - Mean Joint Error: 0.285740
+2024-10-11 23:34:59,331:INFO:New best agent for joint 2 saved with Mean Joint Error: 0.285740
+2024-10-11 23:34:59,331:INFO:Episode 0, Joint 3 - Mean Joint Error: 0.066279
+2024-10-11 23:34:59,336:INFO:New best agent for joint 3 saved with Mean Joint Error: 0.066279
+2024-10-11 23:34:59,336:INFO:Episode 0, Joint 4 - Mean Joint Error: 0.121708
+2024-10-11 23:34:59,341:INFO:New best agent for joint 4 saved with Mean Joint Error: 0.121708
+2024-10-11 23:34:59,342:INFO:Episode 0, Joint 5 - Mean Joint Error: 0.199257
+2024-10-11 23:34:59,347:INFO:New best agent for joint 5 saved with Mean Joint Error: 0.199257
+2024-10-11 23:34:59,347:INFO:Episode 0, Joint 6 - Mean Joint Error: 0.199314
+2024-10-11 23:34:59,352:INFO:New best agent for joint 6 saved with Mean Joint Error: 0.199314
+2024-10-11 23:34:59,352:INFO:Episode data logged successfully. Joint Errors: [0.06563933849875081, 0.020762863880031176, 0.21333137331517926, 0.05796005140624394, 0.040629656602976016, 0.06347286581520761, 0.1453831897106358], Success: [False, False, False, False, False, False, False]
+2024-10-11 23:34:59,352:INFO:Episode 0, Joint 0 - Avg Error: 0.104693, Avg Reward: 0.544829
+2024-10-11 23:34:59,353:INFO:Episode 0, Joint 1 - Avg Error: 0.122108, Avg Reward: 0.453969
+2024-10-11 23:34:59,353:INFO:Episode 0, Joint 2 - Avg Error: 0.285740, Avg Reward: 0.549808
+2024-10-11 23:34:59,353:INFO:Episode 0, Joint 3 - Avg Error: 0.066279, Avg Reward: 0.009991
+2024-10-11 23:34:59,353:INFO:Episode 0, Joint 4 - Avg Error: 0.121708, Avg Reward: -0.140713
+2024-10-11 23:34:59,353:INFO:Episode 0, Joint 5 - Avg Error: 0.199257, Avg Reward: -0.293100
+2024-10-11 23:34:59,353:INFO:Episode 0, Joint 6 - Avg Error: 0.199314, Avg Reward: 0.268684
+2024-10-11 23:34:59,353:INFO:Episode 0 - Avg Episode Reward: 1.194401, Overall Success: False
+2024-10-11 23:34:59,467:INFO:Episode 1 - Initializing episode variables
+2024-10-11 23:34:59,471:INFO:Step 1, Joint 0 - Reward: -0.000000, Joint Error: 0.054898
+2024-10-11 23:34:59,471:INFO:Step 1, Joint 1 - Reward: 0.000000, Joint Error: 0.019762
+2024-10-11 23:34:59,471:INFO:Step 1, Joint 2 - Reward: -0.000000, Joint Error: 0.274844
+2024-10-11 23:34:59,471:INFO:Step 1, Joint 3 - Reward: 0.000000, Joint Error: 0.032908
+2024-10-11 23:34:59,471:INFO:Step 1, Joint 4 - Reward: 0.000000, Joint Error: 0.128410
+2024-10-11 23:34:59,471:INFO:Step 1, Joint 5 - Reward: -0.000000, Joint Error: 0.203158
+2024-10-11 23:34:59,471:INFO:Step 1, Joint 6 - Reward: -0.000000, Joint Error: 0.282987
+2024-10-11 23:34:59,471:INFO:Joint 0 - Joint Error: 0.054898 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,471:INFO:Joint 1 - Joint Error: 0.019762 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,471:INFO:Joint 2 - Joint Error: 0.274844 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,471:INFO:Joint 3 - Joint Error: 0.032908 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,471:INFO:Joint 4 - Joint Error: 0.128410 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,471:INFO:Joint 5 - Joint Error: 0.203158 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,471:INFO:Joint 6 - Joint Error: 0.282987 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,471:INFO:Mean Joint Error: 0.142424 (Threshold: 0.09901), Success: False
+2024-10-11 23:34:59,477:INFO:Step 2, Joint 0 - Reward: 0.077429, Joint Error: 0.008234
+2024-10-11 23:34:59,477:INFO:Step 2, Joint 1 - Reward: 0.004606, Joint Error: 0.165841
+2024-10-11 23:34:59,477:INFO:Step 2, Joint 2 - Reward: 0.032326, Joint Error: 0.321227
+2024-10-11 23:34:59,477:INFO:Step 2, Joint 3 - Reward: -0.052960, Joint Error: 0.000318
+2024-10-11 23:34:59,477:INFO:Step 2, Joint 4 - Reward: 0.008696, Joint Error: 0.115569
+2024-10-11 23:34:59,477:INFO:Step 2, Joint 5 - Reward: 0.014970, Joint Error: 0.064240
+2024-10-11 23:34:59,477:INFO:Step 2, Joint 6 - Reward: 0.047925, Joint Error: 0.193954
+2024-10-11 23:34:59,477:INFO:Joint 0 - Joint Error: 0.008234 (Threshold: 0.01), Success: True
+2024-10-11 23:34:59,477:INFO:Joint 1 - Joint Error: 0.165841 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,477:INFO:Joint 2 - Joint Error: 0.321227 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,477:INFO:Joint 3 - Joint Error: 0.000318 (Threshold: 0.01), Success: True
+2024-10-11 23:34:59,477:INFO:Joint 4 - Joint Error: 0.115569 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,477:INFO:Joint 5 - Joint Error: 0.064240 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,477:INFO:Joint 6 - Joint Error: 0.193954 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,477:INFO:Mean Joint Error: 0.124198 (Threshold: 0.09901), Success: False
+2024-10-11 23:34:59,482:INFO:Step 3, Joint 0 - Reward: 0.370975, Joint Error: 0.068276
+2024-10-11 23:34:59,482:INFO:Step 3, Joint 1 - Reward: 0.184944, Joint Error: 0.175124
+2024-10-11 23:34:59,482:INFO:Step 3, Joint 2 - Reward: 0.271968, Joint Error: 0.290071
+2024-10-11 23:34:59,482:INFO:Step 3, Joint 3 - Reward: -0.203313, Joint Error: 0.029649
+2024-10-11 23:34:59,482:INFO:Step 3, Joint 4 - Reward: 0.140010, Joint Error: 0.104012
+2024-10-11 23:34:59,482:INFO:Step 3, Joint 5 - Reward: 0.077852, Joint Error: 0.132441
+2024-10-11 23:34:59,482:INFO:Step 3, Joint 6 - Reward: 0.261711, Joint Error: 0.199017
+2024-10-11 23:34:59,482:INFO:Joint 0 - Joint Error: 0.068276 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,482:INFO:Joint 1 - Joint Error: 0.175124 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,482:INFO:Joint 2 - Joint Error: 0.290071 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,482:INFO:Joint 3 - Joint Error: 0.029649 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,482:INFO:Joint 4 - Joint Error: 0.104012 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,482:INFO:Joint 5 - Joint Error: 0.132441 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,482:INFO:Joint 6 - Joint Error: 0.199017 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,482:INFO:Mean Joint Error: 0.142656 (Threshold: 0.09901), Success: False
+2024-10-11 23:34:59,487:INFO:Step 4, Joint 0 - Reward: 0.721084, Joint Error: 0.023934
+2024-10-11 23:34:59,487:INFO:Step 4, Joint 1 - Reward: 0.349650, Joint Error: 0.157610
+2024-10-11 23:34:59,487:INFO:Step 4, Joint 2 - Reward: 0.613158, Joint Error: 0.261106
+2024-10-11 23:34:59,487:INFO:Step 4, Joint 3 - Reward: -0.334648, Joint Error: 0.026683
+2024-10-11 23:34:59,487:INFO:Step 4, Joint 4 - Reward: 0.404248, Joint Error: 0.174001
+2024-10-11 23:34:59,487:INFO:Step 4, Joint 5 - Reward: 0.218856, Joint Error: 0.132051
+2024-10-11 23:34:59,487:INFO:Step 4, Joint 6 - Reward: 0.489511, Joint Error: 0.142227
+2024-10-11 23:34:59,487:INFO:Joint 0 - Joint Error: 0.023934 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,487:INFO:Joint 1 - Joint Error: 0.157610 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,487:INFO:Joint 2 - Joint Error: 0.261106 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,487:INFO:Joint 3 - Joint Error: 0.026683 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,487:INFO:Joint 4 - Joint Error: 0.174001 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,487:INFO:Joint 5 - Joint Error: 0.132051 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,487:INFO:Joint 6 - Joint Error: 0.142227 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,488:INFO:Mean Joint Error: 0.131088 (Threshold: 0.09901), Success: False
+2024-10-11 23:34:59,493:INFO:Step 5, Joint 0 - Reward: 0.924415, Joint Error: 0.045487
+2024-10-11 23:34:59,493:INFO:Step 5, Joint 1 - Reward: 0.429915, Joint Error: 0.140166
+2024-10-11 23:34:59,493:INFO:Step 5, Joint 2 - Reward: 0.842212, Joint Error: 0.234974
+2024-10-11 23:34:59,493:INFO:Step 5, Joint 3 - Reward: -0.352103, Joint Error: 0.035800
+2024-10-11 23:34:59,493:INFO:Step 5, Joint 4 - Reward: 0.650623, Joint Error: 0.091626
+2024-10-11 23:34:59,493:INFO:Step 5, Joint 5 - Reward: 0.286898, Joint Error: 0.077268
+2024-10-11 23:34:59,493:INFO:Step 5, Joint 6 - Reward: 0.608332, Joint Error: 0.173540
+2024-10-11 23:34:59,493:INFO:Joint 0 - Joint Error: 0.045487 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,493:INFO:Joint 1 - Joint Error: 0.140166 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,493:INFO:Joint 2 - Joint Error: 0.234974 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,493:INFO:Joint 3 - Joint Error: 0.035800 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,493:INFO:Joint 4 - Joint Error: 0.091626 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,493:INFO:Joint 5 - Joint Error: 0.077268 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,493:INFO:Joint 6 - Joint Error: 0.173540 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,493:INFO:Mean Joint Error: 0.114123 (Threshold: 0.09901), Success: False
+2024-10-11 23:34:59,499:INFO:Step 6, Joint 0 - Reward: -1.040779, Joint Error: 0.081980
+2024-10-11 23:34:59,499:INFO:Step 6, Joint 1 - Reward: 0.530107, Joint Error: 0.127833
+2024-10-11 23:34:59,499:INFO:Step 6, Joint 2 - Reward: -1.063866, Joint Error: 0.128274
+2024-10-11 23:34:59,499:INFO:Step 6, Joint 3 - Reward: 0.019083, Joint Error: 0.027595
+2024-10-11 23:34:59,499:INFO:Step 6, Joint 4 - Reward: -0.825301, Joint Error: 0.140442
+2024-10-11 23:34:59,499:INFO:Step 6, Joint 5 - Reward: -0.995797, Joint Error: 0.050693
+2024-10-11 23:34:59,499:INFO:Step 6, Joint 6 - Reward: -0.589076, Joint Error: 0.183818
+2024-10-11 23:34:59,499:INFO:Joint 0 - Joint Error: 0.081980 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,499:INFO:Joint 1 - Joint Error: 0.127833 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,499:INFO:Joint 2 - Joint Error: 0.128274 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,499:INFO:Joint 3 - Joint Error: 0.027595 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,499:INFO:Joint 4 - Joint Error: 0.140442 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,499:INFO:Joint 5 - Joint Error: 0.050693 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,499:INFO:Joint 6 - Joint Error: 0.183818 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,499:INFO:Mean Joint Error: 0.105805 (Threshold: 0.09901), Success: False
+2024-10-11 23:34:59,504:INFO:Step 7, Joint 0 - Reward: -1.198939, Joint Error: 0.165712
+2024-10-11 23:34:59,504:INFO:Step 7, Joint 1 - Reward: 0.580703, Joint Error: 0.084964
+2024-10-11 23:34:59,504:INFO:Step 7, Joint 2 - Reward: -1.256977, Joint Error: 0.017115
+2024-10-11 23:34:59,504:INFO:Step 7, Joint 3 - Reward: 0.101375, Joint Error: 0.106864
+2024-10-11 23:34:59,504:INFO:Step 7, Joint 4 - Reward: -1.042119, Joint Error: 0.211736
+2024-10-11 23:34:59,504:INFO:Step 7, Joint 5 - Reward: -1.119789, Joint Error: 0.137112
+2024-10-11 23:34:59,504:INFO:Step 7, Joint 6 - Reward: -0.838291, Joint Error: 0.034408
+2024-10-11 23:34:59,504:INFO:Joint 0 - Joint Error: 0.165712 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,504:INFO:Joint 1 - Joint Error: 0.084964 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,504:INFO:Joint 2 - Joint Error: 0.017115 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,504:INFO:Joint 3 - Joint Error: 0.106864 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,504:INFO:Joint 4 - Joint Error: 0.211736 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,505:INFO:Joint 5 - Joint Error: 0.137112 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,505:INFO:Joint 6 - Joint Error: 0.034408 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,505:INFO:Mean Joint Error: 0.108273 (Threshold: 0.09901), Success: False
+2024-10-11 23:34:59,510:INFO:Step 8, Joint 0 - Reward: -1.051653, Joint Error: 0.072023
+2024-10-11 23:34:59,510:INFO:Step 8, Joint 1 - Reward: 0.637972, Joint Error: 0.076454
+2024-10-11 23:34:59,510:INFO:Step 8, Joint 2 - Reward: -1.119799, Joint Error: 0.003048
+2024-10-11 23:34:59,510:INFO:Step 8, Joint 3 - Reward: 0.055980, Joint Error: 0.164478
+2024-10-11 23:34:59,510:INFO:Step 8, Joint 4 - Reward: -1.088920, Joint Error: 0.139761
+2024-10-11 23:34:59,510:INFO:Step 8, Joint 5 - Reward: -0.716504, Joint Error: 0.178640
+2024-10-11 23:34:59,510:INFO:Step 8, Joint 6 - Reward: -0.966773, Joint Error: 0.010580
+2024-10-11 23:34:59,510:INFO:Joint 0 - Joint Error: 0.072023 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,510:INFO:Joint 1 - Joint Error: 0.076454 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,510:INFO:Joint 2 - Joint Error: 0.003048 (Threshold: 0.01), Success: True
+2024-10-11 23:34:59,510:INFO:Joint 3 - Joint Error: 0.164478 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,510:INFO:Joint 4 - Joint Error: 0.139761 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,510:INFO:Joint 5 - Joint Error: 0.178640 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,510:INFO:Joint 6 - Joint Error: 0.010580 (Threshold: 0.01), Success: False
+2024-10-11 23:34:59,510:INFO:Mean Joint Error: 0.092141 (Threshold: 0.09901), Success: True
+2024-10-11 23:35:02,849:INFO:Episode 1, Joint 0 - Mean Joint Error: 0.065068
+2024-10-11 23:35:02,905:INFO:New best agent for joint 0 saved with Mean Joint Error: 0.065068
+2024-10-11 23:35:02,905:INFO:Episode 1, Joint 1 - Mean Joint Error: 0.118469
+2024-10-11 23:35:02,912:INFO:New best agent for joint 1 saved with Mean Joint Error: 0.118469
+2024-10-11 23:35:02,912:INFO:Episode 1, Joint 2 - Mean Joint Error: 0.191332
+2024-10-11 23:35:02,919:INFO:New best agent for joint 2 saved with Mean Joint Error: 0.191332
+2024-10-11 23:35:02,920:INFO:Episode 1, Joint 3 - Mean Joint Error: 0.053037
+2024-10-11 23:35:02,928:INFO:New best agent for joint 3 saved with Mean Joint Error: 0.053037
+2024-10-11 23:35:02,929:INFO:Episode 1, Joint 4 - Mean Joint Error: 0.138195
+2024-10-11 23:35:02,929:INFO:Episode 1, Joint 5 - Mean Joint Error: 0.121951
+2024-10-11 23:35:02,936:INFO:New best agent for joint 5 saved with Mean Joint Error: 0.121951
+2024-10-11 23:35:02,936:INFO:Episode 1, Joint 6 - Mean Joint Error: 0.152566
+2024-10-11 23:35:02,943:INFO:New best agent for joint 6 saved with Mean Joint Error: 0.152566
+2024-10-11 23:35:02,943:INFO:Episode data logged successfully. Joint Errors: [0.07202341630097053, 0.0764542375677717, 0.0030477579465900684, 0.1644777053760459, 0.13976136231358738, 0.17863977004442877, 0.010579695670199674], Success: [False, False, True, False, False, False, False]
+2024-10-11 23:35:02,943:INFO:Episode 1, Joint 0 - Avg Error: 0.065068, Avg Reward: -0.149683
+2024-10-11 23:35:02,943:INFO:Episode 1, Joint 1 - Avg Error: 0.118469, Avg Reward: 0.339737
+2024-10-11 23:35:02,943:INFO:Episode 1, Joint 2 - Avg Error: 0.191332, Avg Reward: -0.210122
+2024-10-11 23:35:02,943:INFO:Episode 1, Joint 3 - Avg Error: 0.053037, Avg Reward: -0.095823
+2024-10-11 23:35:02,943:INFO:Episode 1, Joint 4 - Avg Error: 0.138195, Avg Reward: -0.219095
+2024-10-11 23:35:02,944:INFO:Episode 1, Joint 5 - Avg Error: 0.121951, Avg Reward: -0.279189
+2024-10-11 23:35:02,944:INFO:Episode 1, Joint 6 - Avg Error: 0.152566, Avg Reward: -0.123332
+2024-10-11 23:35:02,944:INFO:Episode 1 - Avg Episode Reward: -0.842867, Overall Success: False
+2024-10-11 23:35:03,050:INFO:Episode 2 - Initializing episode variables
+2024-10-11 23:35:03,055:INFO:Step 1, Joint 0 - Reward: 0.000000, Joint Error: 0.032158
+2024-10-11 23:35:03,055:INFO:Step 1, Joint 1 - Reward: -0.000000, Joint Error: 0.225691
+2024-10-11 23:35:03,055:INFO:Step 1, Joint 2 - Reward: 0.000000, Joint Error: 0.156242
+2024-10-11 23:35:03,055:INFO:Step 1, Joint 3 - Reward: 0.000000, Joint Error: 0.120539
+2024-10-11 23:35:03,055:INFO:Step 1, Joint 4 - Reward: -0.000000, Joint Error: 0.202799
+2024-10-11 23:35:03,055:INFO:Step 1, Joint 5 - Reward: 0.000000, Joint Error: 0.224511
+2024-10-11 23:35:03,055:INFO:Step 1, Joint 6 - Reward: -0.000000, Joint Error: 0.209127
+2024-10-11 23:35:03,055:INFO:Joint 0 - Joint Error: 0.032158 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,055:INFO:Joint 1 - Joint Error: 0.225691 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,055:INFO:Joint 2 - Joint Error: 0.156242 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,055:INFO:Joint 3 - Joint Error: 0.120539 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,055:INFO:Joint 4 - Joint Error: 0.202799 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,055:INFO:Joint 5 - Joint Error: 0.224511 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,055:INFO:Joint 6 - Joint Error: 0.209127 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,055:INFO:Mean Joint Error: 0.167295 (Threshold: 0.09802000000000001), Success: False
+2024-10-11 23:35:03,060:INFO:Step 2, Joint 0 - Reward: 0.014518, Joint Error: 0.029409
+2024-10-11 23:35:03,061:INFO:Step 2, Joint 1 - Reward: -0.006161, Joint Error: 0.183071
+2024-10-11 23:35:03,061:INFO:Step 2, Joint 2 - Reward: 0.011422, Joint Error: 0.128395
+2024-10-11 23:35:03,061:INFO:Step 2, Joint 3 - Reward: 0.011150, Joint Error: 0.209451
+2024-10-11 23:35:03,061:INFO:Step 2, Joint 4 - Reward: -0.012489, Joint Error: 0.064075
+2024-10-11 23:35:03,061:INFO:Step 2, Joint 5 - Reward: 0.012886, Joint Error: 0.080378
+2024-10-11 23:35:03,061:INFO:Step 2, Joint 6 - Reward: -0.004999, Joint Error: 0.238450
+2024-10-11 23:35:03,061:INFO:Joint 0 - Joint Error: 0.029409 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,061:INFO:Joint 1 - Joint Error: 0.183071 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,061:INFO:Joint 2 - Joint Error: 0.128395 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,061:INFO:Joint 3 - Joint Error: 0.209451 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,061:INFO:Joint 4 - Joint Error: 0.064075 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,061:INFO:Joint 5 - Joint Error: 0.080378 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,061:INFO:Joint 6 - Joint Error: 0.238450 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,061:INFO:Mean Joint Error: 0.133319 (Threshold: 0.09802000000000001), Success: False
+2024-10-11 23:35:03,066:INFO:Step 3, Joint 0 - Reward: -0.102836, Joint Error: 0.026468
+2024-10-11 23:35:03,066:INFO:Step 3, Joint 1 - Reward: 0.027052, Joint Error: 0.195617
+2024-10-11 23:35:03,066:INFO:Step 3, Joint 2 - Reward: -0.088311, Joint Error: 0.197130
+2024-10-11 23:35:03,066:INFO:Step 3, Joint 3 - Reward: -0.071142, Joint Error: 0.057916
+2024-10-11 23:35:03,067:INFO:Step 3, Joint 4 - Reward: 0.052407, Joint Error: 0.100662
+2024-10-11 23:35:03,067:INFO:Step 3, Joint 5 - Reward: -0.096120, Joint Error: 0.133893
+2024-10-11 23:35:03,067:INFO:Step 3, Joint 6 - Reward: 0.053285, Joint Error: 0.214605
+2024-10-11 23:35:03,067:INFO:Joint 0 - Joint Error: 0.026468 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,067:INFO:Joint 1 - Joint Error: 0.195617 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,067:INFO:Joint 2 - Joint Error: 0.197130 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,067:INFO:Joint 3 - Joint Error: 0.057916 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,067:INFO:Joint 4 - Joint Error: 0.100662 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,067:INFO:Joint 5 - Joint Error: 0.133893 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,067:INFO:Joint 6 - Joint Error: 0.214605 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,067:INFO:Mean Joint Error: 0.132327 (Threshold: 0.09802000000000001), Success: False
+2024-10-11 23:35:03,073:INFO:Step 4, Joint 0 - Reward: -0.220723, Joint Error: 0.013709
+2024-10-11 23:35:03,073:INFO:Step 4, Joint 1 - Reward: 0.025124, Joint Error: 0.176055
+2024-10-11 23:35:03,073:INFO:Step 4, Joint 2 - Reward: -0.217256, Joint Error: 0.183331
+2024-10-11 23:35:03,073:INFO:Step 4, Joint 3 - Reward: -0.126280, Joint Error: 0.052124
+2024-10-11 23:35:03,073:INFO:Step 4, Joint 4 - Reward: 0.055076, Joint Error: 0.031580
+2024-10-11 23:35:03,073:INFO:Step 4, Joint 5 - Reward: -0.247166, Joint Error: 0.079779
+2024-10-11 23:35:03,073:INFO:Step 4, Joint 6 - Reward: 0.116425, Joint Error: 0.078002
+2024-10-11 23:35:03,073:INFO:Joint 0 - Joint Error: 0.013709 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,073:INFO:Joint 1 - Joint Error: 0.176055 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,073:INFO:Joint 2 - Joint Error: 0.183331 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,073:INFO:Joint 3 - Joint Error: 0.052124 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,073:INFO:Joint 4 - Joint Error: 0.031580 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,073:INFO:Joint 5 - Joint Error: 0.079779 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,073:INFO:Joint 6 - Joint Error: 0.078002 (Threshold: 0.01), Success: False
+2024-10-11 23:35:03,073:INFO:Mean Joint Error: 0.087797 (Threshold: 0.09802000000000001), Success: True
+2024-10-11 23:35:03,130:ERROR:An error occurred: 
