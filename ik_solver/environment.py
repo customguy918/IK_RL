@@ -28,21 +28,34 @@ class InverseKinematicsEnv(gym.Env):
     """
     def __init__(self, robot_name="kuka_iiwa", sim_timestep=1./240.):
         super(InverseKinematicsEnv, self).__init__()
+        self.robot_name = robot_name
         self.episode_number = 0
         self.total_episodes = config.get('num_episodes', 2000)
-        self.max_episode_steps = config.get('max_episode_steps', 5000)
-        # Define minimum and maximum success thresholds
-        self.min_success_threshold = 0.01  # Minimum threshold (more strict)
-        self.max_success_threshold = 0.1   # Maximum threshold (more lenient)
+        # Support both parameter names for backwards compatibility
+        self.max_episode_steps = config.get('max_episode_steps',
+                                            config.get('max_steps_per_episode', 5000))
 
-        # Initialize success threshold to the maximum value
-        self.success_threshold = self.max_success_threshold
+        # Validation: ensure episodes can actually run
+        if self.max_episode_steps < 10:
+            logging.warning(
+                f"max_episode_steps is very low ({self.max_episode_steps})! "
+                f"Episodes may terminate too early. Setting to minimum of 100."
+            )
+            self.max_episode_steps = 100
+
+        logging.info(f"Environment initialized: max_episode_steps={self.max_episode_steps}")
+        # Define success thresholds for joint/orientation errors (~0.01 rad)
+        self.min_success_threshold = config.get('min_success_threshold', 0.01)
+        self.max_success_threshold = config.get('max_success_threshold', 0.01)
+
+        # Initialize to target precision (used for joint/orientation checks)
+        self.success_threshold = self.min_success_threshold
         self.curriculum_manager = CurriculumManager(
-            initial_difficulty=0.0, 
-            max_difficulty=4.0, 
-            success_threshold=0.7,  # Set to 1.0 for maximum difficulty
-            window_size=20,
-            difficulty_increment=0.1
+            initial_difficulty=1.0,             # Start at neutral difficulty
+            max_difficulty=2.0,                 # Reasonable ceiling
+            success_threshold=0.35,             # REBALANCED: Lower to 35% (was 55%) for achievable progression
+            window_size=100,                    # Long window for stable estimates
+            difficulty_increment=0.03           # Gentle increments
         )
         # PyBullet setup
         self.physics_client = p.connect(p.DIRECT)  # Use p.DIRECT for headless simulation
@@ -156,46 +169,69 @@ class InverseKinematicsEnv(gym.Env):
 
         # Initialize step counter and thresholds
         self.current_step = 0
-        self.position_threshold = 0.1  # Define appropriate value
-        self.orientation_threshold = 0.05  # Define appropriate value in radians
+        # Position error target is much tighter (0.1 mm) while orientation/joint thresholds stay at 0.01
+        self.position_threshold = config.get('position_threshold', 1e-4)
+        self.orientation_threshold = config.get('orientation_threshold', 0.01)
+        self.success_grace_steps = config.get('success_grace_steps',10)
+        self._success_grace_counter = None
+
+        # Cache for expensive Jacobian computations
+        self._jacobian_cache = {
+            'angles': None,
+            'linear': None,
+            'angular': None
+        }
+        self.jacobian_update_tolerance = config.get('jacobian_update_tolerance', 1e-3)
 
         print(f"Number of joints in the robot: {self.num_joints}")
 
 
+
     def update_success_threshold(self):
         """
-        Updates the success threshold in intervals:
-        - Decreases at regular intervals for the first 2/3 of the episodes.
-        - Remains constant at the minimum threshold for the last 1/3 of the episodes.
+        Linearly decays the success-, position- and orientation-thresholds from
+        `max_*_threshold` to `min_*_threshold` across roughly the first 90 % of the
+        episodes. After that point the thresholds stay constant.
+
+        ───────────────────────── decay ─────────────────────────── hold ───
+        ep = 0                           0.9·total_episodes                  total
+        succ_thresh = max  ────────────────▶  min  ──────────────────────────▶ min
         """
-        total_episodes = self.total_episodes
-        max_threshold = self.max_success_threshold
-        min_threshold = self.min_success_threshold
-        current_episode = self.episode_number
-
-        # Define intervals and decrease logic
-        decrease_phase_end = int(2 * total_episodes / 3)  # First 2/3 episodes
-        interval_count = 10  # Number of intervals for decreasing
-        episodes_per_interval = max(1, decrease_phase_end // interval_count)  # Avoid division by zero
-
-        if current_episode <= decrease_phase_end:
-            # Determine the current interval, clamped to `interval_count - 1`
-            current_interval = min(current_episode // episodes_per_interval, interval_count - 1)
-
-            # Calculate the threshold based on the interval
-            self.success_threshold = max_threshold - (
-                (max_threshold - min_threshold) * current_interval / (interval_count - 1)
-            )
-        else:
-            # After 2/3 episodes, hold constant at the minimum threshold
-            self.success_threshold = min_threshold
-
-        # Ensure it does not go below the minimum threshold
-        self.success_threshold = max(self.success_threshold, min_threshold)
+        # Maintain joint/orientation threshold (min==max keeps this constant around 0.01)
+        progress = min(1.0, self.episode_number / (self.total_episodes * 0.8))
+        self.success_threshold = (
+            self.min_success_threshold * (1.0 - progress) +
+            self.max_success_threshold * progress
+        )
 
         return self.success_threshold
 
 
+    def get_reward_logging_snapshot(self) -> dict:
+        """
+        Collect the environment-side parameters that influence reward shaping.
+        """
+        curriculum = {
+            'max_difficulty': float(self.curriculum_manager.max_difficulty),
+            'min_difficulty': float(self.curriculum_manager.min_difficulty),
+            'success_threshold': float(self.curriculum_manager.success_threshold),
+            'window_size': int(self.curriculum_manager.window_size),
+            'difficulty_increment': float(self.curriculum_manager.difficulty_increment),
+            'decay_rate': float(self.curriculum_manager.decay_rate),
+        }
+        return {
+            'robot_name': self.robot_name,
+            'num_joints': int(self.num_joints),
+            'total_episodes': int(self.total_episodes),
+            'max_episode_steps': int(self.max_episode_steps),
+            'min_success_threshold': float(self.min_success_threshold),
+            'max_success_threshold': float(self.max_success_threshold),
+            'current_success_threshold': float(self.success_threshold),
+            'position_threshold': float(self.position_threshold),
+            'orientation_threshold': float(self.orientation_threshold),
+            'jacobian_update_tolerance': float(self.jacobian_update_tolerance),
+            'curriculum': curriculum,
+        }
 
 
     def compute_forward_kinematics(self, joint_angles):
@@ -384,6 +420,12 @@ class InverseKinematicsEnv(gym.Env):
         # Reset step counter and episode tracking
         self.current_step = 0
         self.episode_number += 1
+        self._success_grace_counter = None
+
+        # Reset Jacobian cache
+        self._jacobian_cache['angles'] = None
+        self._jacobian_cache['linear'] = None
+        self._jacobian_cache['angular'] = None
 
         # Calculate initial errors
         self.position_error = self.current_position - self.target_position
@@ -426,6 +468,12 @@ class InverseKinematicsEnv(gym.Env):
             # This tells us how far each joint is from where we wanted it to be
             self.joint_errors = np.abs(self.joint_angles - target_joint_angles)
 
+            joint_movements = None
+            if self.previous_joint_angles is not None:
+                joint_movements = np.abs(self.joint_angles - self.previous_joint_angles)
+            else:
+                joint_movements = np.zeros_like(self.joint_errors)
+
             # Update end effector state and compute task space errors
             self.current_position, self.current_orientation = self.get_end_effector_pose()
             self.current_quaternion = np.array(self.current_orientation, dtype=np.float32)
@@ -440,15 +488,29 @@ class InverseKinematicsEnv(gym.Env):
                 self.current_orientation, self.target_orientation
             )
 
-            # Calculate movement weights using Jacobians
-            jacobian_linear = compute_jacobian_linear(self.robot_id, self.joint_indices, self.joint_angles)
-            jacobian_angular = compute_jacobian_angular(self.robot_id, self.joint_indices, self.joint_angles)
-            self.linear_weights, self.angular_weights = assign_joint_weights(jacobian_linear, jacobian_angular)
+            # Calculate movement weights using Jacobians (reuse cache when motion is small)
+            recompute_jacobian = True
+            cached_angles = self._jacobian_cache['angles']
+            if cached_angles is not None:
+                angle_delta = np.linalg.norm(self.joint_angles - cached_angles, ord=2)
+                if angle_delta < self.jacobian_update_tolerance:
+                    recompute_jacobian = False
+            if recompute_jacobian:
+                jacobian_linear = compute_jacobian_linear(self.robot_id, self.joint_indices, self.joint_angles)
+                jacobian_angular = compute_jacobian_angular(self.robot_id, self.joint_indices, self.joint_angles)
+                self.linear_weights, self.angular_weights = assign_joint_weights(jacobian_linear, jacobian_angular)
+                self._jacobian_cache['angles'] = self.joint_angles.copy()
+                self._jacobian_cache['linear'] = np.array(self.linear_weights, dtype=np.float32)
+                self._jacobian_cache['angular'] = np.array(self.angular_weights, dtype=np.float32)
+            else:
+                jacobian_linear = self._jacobian_cache['linear']
+                jacobian_angular = self._jacobian_cache['angular']
+                self.linear_weights = jacobian_linear.tolist()
+                self.angular_weights = jacobian_angular.tolist()
 
             # Evaluate success and update curriculum for each joint
             agent_successes = []
             step_difficulties = []
-            success_details = []  # Track detailed metrics for debugging
 
             for i in range(self.num_joints):
                 # Determine success based on how close we got to the target angle
@@ -461,16 +523,6 @@ class InverseKinematicsEnv(gym.Env):
                 current_difficulty = self.curriculum_manager.get_agent_difficulty(i)
                 step_difficulties.append(current_difficulty)
 
-                # Store detailed information for analysis
-                success_details.append({
-                    'joint_idx': i,
-                    'target_angle': float(target_joint_angles[i]),
-                    'achieved_angle': float(self.joint_angles[i]),
-                    'error': float(self.joint_errors[i]),
-                    'success': agent_success,
-                    'difficulty': current_difficulty
-                })
-                
                 # print(f"Joint {i}: Target={target_joint_angles[i]:.4f}, "
                 #     f"Achieved={self.joint_angles[i]:.4f}, "
                 #     f"Error={self.joint_errors[i]:.4f}, "
@@ -485,72 +537,122 @@ class InverseKinematicsEnv(gym.Env):
 
             # Compute rewards with the corrected joint errors
             try:
-                rewards, individual_rewards, self.previous_best_distance, overall_success = compute_reward(
-                    distance=float(self.current_distance),
-                    begin_distance=float(self.initial_distance),
-                    prev_best=float(self.previous_best_distance),
-                    current_orientation=self.current_quaternion.tolist(),
-                    target_orientation=self.target_quaternion.tolist(),
-                    joint_errors=self.joint_errors.tolist(),  # Now using target-based errors
-                    linear_weights=self.linear_weights.tolist(),
-                    angular_weights=self.angular_weights.tolist(),
-                    difficulties=step_difficulties,
-                    episode_number=self.episode_number,
-                    total_episodes=self.total_episodes,
-                    success_threshold=float(self.success_threshold)
+                #  In InverseKinematicsEnv.step()  ── call site change only
+                rewards, individual_rewards, self.previous_best_distance, overall_success, stay_rewards = compute_reward(
+                        distance=float(self.current_distance),
+                        begin_distance=float(self.initial_distance),
+                        prev_best=float(self.previous_best_distance),
+                        current_orientation=self.current_quaternion.tolist(),
+                        target_orientation=self.target_quaternion.tolist(),
+                        joint_errors=self.joint_errors.tolist(),
+                        linear_weights=self.linear_weights.tolist(),
+                        angular_weights=self.angular_weights.tolist(),
+                        difficulties=step_difficulties,
+                        episode_number=self.episode_number,
+                        total_episodes=self.total_episodes,
+                        # NEW ↓↓↓
+                        position_error=float(np.linalg.norm(self.position_error)),
+                        orientation_error=float(np.linalg.norm(self.orientation_error)),
+                        position_threshold=float(self.position_threshold),
+                        orientation_threshold=float(self.orientation_threshold),
+                        joint_threshold=float(self.success_threshold),          # keep legacy link-up
+                        joint_movements=joint_movements.tolist()
                 )
+
+
+
 
             except Exception as e:
                 logging.error(f"Reward computation error: {e}")
                 rewards = np.array([-0.1] * self.num_joints)  # Smaller penalty for stability
                 individual_rewards = [-0.1] * self.num_joints
+                stay_rewards = [0.0] * self.num_joints
                 overall_success = False
+
+            # Track post-success grace window
+            if overall_success:
+                if self._success_grace_counter is None:
+                    self._success_grace_counter = 0
+                else:
+                    self._success_grace_counter += 1
+            else:
+                self._success_grace_counter = None
+
+            grace_done = (
+                self._success_grace_counter is not None and
+                self._success_grace_counter >= self.success_grace_steps
+            )
 
             # Calculate success metrics
             success_rate = sum(agent_successes) / self.num_joints
-            done = self.current_step >= self.max_episode_steps or overall_success
+            done = self.current_step >= self.max_episode_steps or grace_done
 
-            # Create comprehensive info dictionary
+            # Debug early termination
+            if done and self.current_step < 10:
+                logging.warning(
+                    f"Early episode termination at step {self.current_step}! "
+                    f"Reason: {'grace_done' if grace_done else 'max_steps'}, "
+                    f"grace_counter={self._success_grace_counter}, "
+                    f"overall_success={overall_success}, "
+                    f"max_episode_steps={self.max_episode_steps}"
+                )
+
+            position_error_norm = float(np.linalg.norm(self.position_error))
+            orientation_error_norm = float(np.linalg.norm(self.orientation_error))
+            mean_joint_error = float(np.mean(self.joint_errors))
+
+            # Create streamlined info dictionary (only fields consumed downstream / HER)
             info = {
-    'success_per_joint':       agent_successes,
-    'success_details':         success_details,   # Added detailed metrics
-    'overall_success_rate':    success_rate,
-    'current_distance':        float(self.current_distance),
-    'initial_distance':        float(self.initial_distance),
-    'best_distance':           float(self.previous_best_distance),
-    'position_error':          float(np.linalg.norm(self.position_error)),
-    'orientation_error':       float(np.linalg.norm(self.orientation_error)),
-    'mean_joint_error':        float(np.mean(self.joint_errors)),
-    'step':                    self.current_step,
-    'individual_rewards':      rewards.tolist(),
-    'agent_difficulties':      step_difficulties,
-    'joint_errors':            self.joint_errors.tolist(),
-    'target_angles':           target_joint_angles.tolist(),  # Added for analysis
-    # Expose HER‐friendly goals:
-    'desired_goal':            np.concatenate([self.target_position,    self.target_orientation]).tolist(),
-    'achieved_goal':           np.concatenate([self.current_position,    self.current_orientation]).tolist(),
-}
+                'success_per_joint': agent_successes,
+                'overall_success_rate': success_rate,
+                'current_distance': float(self.current_distance),
+                'best_distance': float(self.previous_best_distance),
+                'position_error': position_error_norm,
+                'orientation_error': orientation_error_norm,
+                'mean_joint_error': mean_joint_error,
+                'step': self.current_step,
+                'agent_difficulties': step_difficulties,
+                'joint_errors': self.joint_errors.tolist(),
+                'stay_rewards': stay_rewards,
+                'target_angles': target_joint_angles.tolist(),
+                'episode_success': bool(overall_success),
+                'grace_active': self._success_grace_counter is not None,
+                'grace_steps': int(self._success_grace_counter) if self._success_grace_counter is not None else 0,
+                'desired_goal': np.concatenate(
+                    [self.target_position, self.target_orientation]
+                ).tolist(),
+                'achieved_goal': np.concatenate(
+                    [self.current_position, self.current_orientation]
+                ).tolist(),
+            }
 
-
-            # Log comprehensive performance metrics
-            logging.info(
-                f"Step {self.current_step}: "
-                f"Success Rate={success_rate:.3f}, "
-                f"Mean Joint Error={np.mean(self.joint_errors):.4f}, "
-                f"Distance={self.current_distance:.4f}, "
-                f"Difficulties={step_difficulties}"
-            )
+            # Throttle verbose logging to avoid I/O bottlenecks.
+            if self.current_step % 100 == 0 or done:
+                logging.debug(
+                    "Step %d | success=%.3f | mean_joint_error=%.4f | dist=%.4f | difficulties=%s",
+                    self.current_step,
+                    success_rate,
+                    mean_joint_error,
+                    self.current_distance,
+                    step_difficulties
+                )
 
             # Store current angles for next step
             self.previous_joint_angles = np.copy(self.joint_angles)
             return self.get_all_agent_observations(), rewards.tolist(), done, info
 
         except Exception as e:
+            import traceback
             logging.error(f"Critical error in step: {e}")
+            logging.error(f"Traceback: {traceback.format_exc()}")
+            logging.error(
+                f"Episode will terminate at step {self.current_step}. "
+                f"Target: {self.target_position}, Current: {self.current_position}"
+            )
             return (
                 self.get_all_agent_observations(),
                 [-0.1] * len(self.joint_indices),  # Smaller penalty for stability
-                True,
+                True,  # Terminate episode on critical errors
                 {
                     'error': str(e),
                     'agent_difficulties': [0.0] * self.num_joints,
@@ -606,19 +708,36 @@ class InverseKinematicsEnv(gym.Env):
 
     def compute_orientation_difference(self, current_orientation, target_orientation):
         """
-        Computes the difference between the current and target orientations in terms of Euler angles.
-
-        Args:
-            current_orientation (np.array): The current orientation quaternion.
-            target_orientation (np.array): The target orientation quaternion.
-
-        Returns:
-            np.array: The difference between the orientations in Euler angles.
+        Return the wrapped Euler-angle delta between current and target orientations.
         """
-        current_inv = [current_orientation[0], -current_orientation[1], -current_orientation[2], -current_orientation[3]]
-        diff_quat = p.multiplyTransforms([0, 0, 0], current_inv, [0, 0, 0], target_orientation)[1]
-        diff_euler = p.getEulerFromQuaternion(diff_quat)
-        return np.array(diff_euler)
+        current_orientation = np.asarray(current_orientation, dtype=np.float64)
+        target_orientation = np.asarray(target_orientation, dtype=np.float64)
+
+        curr_norm = np.linalg.norm(current_orientation)
+        target_norm = np.linalg.norm(target_orientation)
+        if curr_norm < 1e-8 or target_norm < 1e-8:
+            return np.zeros(3, dtype=np.float32)
+
+        curr_normed = current_orientation / curr_norm
+        target_normed = target_orientation / target_norm
+
+        # PyBullet quaternions are [x, y, z, w]; conjugate flips the vector part only.
+        curr_conjugate = np.array(
+            [-curr_normed[0], -curr_normed[1], -curr_normed[2], curr_normed[3]],
+            dtype=np.float64
+        )
+
+        _, relative_quat = p.multiplyTransforms(
+            [0, 0, 0],
+            curr_conjugate.tolist(),
+            [0, 0, 0],
+            target_normed.tolist()
+        )
+
+        euler_delta = np.array(p.getEulerFromQuaternion(relative_quat), dtype=np.float64)
+        # Wrap to [-pi, pi] to avoid spurious large angles from numerical drift.
+        euler_delta = (euler_delta + np.pi) % (2.0 * np.pi) - np.pi
+        return euler_delta.astype(np.float32)
 
     def render(self, mode='human'):
         """ PyBullet automatically handles rendering in GUI mode. """
@@ -648,10 +767,15 @@ class InverseKinematicsEnv(gym.Env):
         # Calculate the mean of joint errors
         mean_joint_error = np.mean(joint_errors)
 
-        # Determine if the mean joint error is below the current success threshold
-        mean_position_error = np.nanmin(self.position_error)
-        mean_orientation_error = np.nanmin(self.orientation_error)
-        success = mean_joint_error < self.success_threshold and mean_position_error < self.success_threshold and mean_orientation_error < self.success_threshold
+        # Evaluate against per-metric thresholds (position in meters, orientation in radians)
+        position_error_norm = float(np.linalg.norm(self.position_error))
+        orientation_error_norm = float(np.linalg.norm(self.orientation_error))
+
+        success = (
+            mean_joint_error < self.success_threshold
+            and position_error_norm < self.position_threshold
+            and orientation_error_norm < self.orientation_threshold
+        )
 
         # Log the success criteria
         #print(f"Mean Joint Error: {mean_joint_error:.6f} (Threshold: {self.success_threshold:.4f}), Success: {success}")
@@ -660,7 +784,10 @@ class InverseKinematicsEnv(gym.Env):
 
     def is_agent_success(self, joint_index, joint_errors):
         """
-        Determines if an agent (joint) is successful based on its joint error.
+        FIXED: Determines if an agent (joint) is successful based ONLY on its joint error.
+
+        This matches the reward function fix - each joint is evaluated independently
+        for clearer credit assignment and better learning.
 
         Args:
             joint_index (int): Index of the joint (agent).
@@ -669,20 +796,12 @@ class InverseKinematicsEnv(gym.Env):
         Returns:
             bool: True if the joint's error is below the error threshold, False otherwise.
         """
-        # Define success criteria for joint error
-        # Define a threshold for joint error
-
         # Get the specific joint error
         joint_error = joint_errors[joint_index]
-                # Determine if the mean joint error is below the current success threshold
-        mean_position_error = np.nanmin(self.position_error)
-        mean_orientation_error = np.nanmin(self.orientation_error)
-        joint_success = joint_error < self.success_threshold and mean_position_error < self.position_threshold and mean_orientation_error < self.orientation_threshold
-        # Determine success based on joint error
-        # joint_success = np.nanmean(joint_error) < error_threshold
 
-        # Log details about the success criterion
-        # print(f"Joint {joint_index} - Joint Error: {joint_error:.6f} (Threshold: {self.success_threshold:.4f}), Success: {joint_success}")
+        # FIXED: Use only joint-specific error (removed global position/orientation dependencies)
+        # This gives each joint clear, independent feedback
+        joint_success = joint_error < self.success_threshold
 
         return joint_success
     
@@ -789,4 +908,3 @@ class InverseKinematicsEnv(gym.Env):
 
         except Exception as e:
             raise RuntimeError(f"Error resetting joint positions: {e}")
-
