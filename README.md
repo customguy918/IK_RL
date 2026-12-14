@@ -1,3 +1,9 @@
+## For RSI Auditors
+
+IK_RL applies multi-agent proximal policy optimisation (MAPPO) to the inverse kinematics problem for robotic arms simulated in PyBullet. It exists to study how reinforcement-learning agents controlling individual joints can learn accurate reaching behaviour without a classical analytical IK solver.
+
+---
+
 # IK_RL
 # Multi-Agent Proximal Policy Optimization (MAPPO) for Inverse Kinematics
 
@@ -68,3 +74,7 @@ This project implements a Multi-Agent Proximal Policy Optimization (MAPPO) algor
 - Add support for different robot models
 - Optimize hyperparameters for better performance
 - Implement multi-task learning for various IK problems
+
+---
+
+**Maintainer:** Parv Mittal — [parvmittalofficial@gmail.com](mailto:parvmittalofficial@gmail.com) · [LinkedIn](https://www.linkedin.com/in/parv-mittal-innovator/)
